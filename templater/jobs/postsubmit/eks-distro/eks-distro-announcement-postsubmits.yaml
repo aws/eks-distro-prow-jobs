@@ -1,4 +1,4 @@
-jobName: announcement-postsubmit
+jobName: eks-distro-announcement-postsubmit
 maxConcurrency: 1
 runIfChanged: docs/contents/releases/.*/release-announcement.txt
 prCreation: true

@@ -1,5 +1,5 @@
 jobName: eks-distro-prod-release-pr-periodic
-cronExpression: 0 */2 * * *
+cronExpression: "*/30 0-1,16-23 * * 1-5"
 prCreation: true
 commands:
 - make update-prod-release-prs
