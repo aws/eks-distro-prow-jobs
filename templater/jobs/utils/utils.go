@@ -21,6 +21,7 @@ var releaseBranches = []string{
 	"1-35",
 	"1-36",
 	"1-37",
+	"1-38",
 }
 
 var pythonVersions = []string{
