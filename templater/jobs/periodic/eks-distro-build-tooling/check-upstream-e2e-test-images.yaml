@@ -1,0 +1,21 @@
+jobName: check-upstream-e2e-test-images
+cronExpression: 0 7 * * 1
+prCreation: true
+automountServiceAccountToken: true
+serviceAccountName: postsubmits-build-account
+commands:
+- make check-upstream-images -C $PROJECT_PATH
+- ./pr-scripts/update_local_branch.sh eks-distro-build-tooling e2e-test-images-update
+- ./pr-scripts/create_pr.sh eks-distro-build-tooling projects/kubernetes/e2e-test-images/IMAGES e2e-test-images-update
+projectPath: projects/kubernetes/e2e-test-images
+envVars:
+- name: REPO_OWNER
+  value: aws
+extraRefs:
+- baseRef: main
+  org: aws
+  repo: eks-distro-build-tooling
+- baseRef: main
+  org: eks-distro-pr-bot
+  repo: eks-distro-build-tooling
+timeout: 1h

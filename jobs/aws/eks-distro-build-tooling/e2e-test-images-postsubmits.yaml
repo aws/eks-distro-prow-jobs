@@ -20,9 +20,9 @@
 
 postsubmits:
   aws/eks-distro-build-tooling:
-  - name: agnhost-tooling-postsubmit
+  - name: e2e-test-images-tooling-postsubmit
     always_run: false
-    run_if_changed: "projects/kubernetes/agnhost/.*"
+    run_if_changed: "projects/kubernetes/e2e-test-images/.*"
     branches:
     - ^main$
     max_concurrency: 10
@@ -34,6 +34,7 @@ postsubmits:
       repo: eks-distro-build-tooling
       base_ref: main
     decoration_config:
+      timeout: 4h
       gcs_configuration:
         bucket: s3://prowdataclusterstack-316434458-prowbucket7c73355c-1n9f9v93wpjcm
         path_strategy: explicit
@@ -62,7 +63,7 @@ postsubmits:
           make release -C $PROJECT_PATH
         env:
         - name: PROJECT_PATH
-          value: "projects/kubernetes/agnhost"
+          value: "projects/kubernetes/e2e-test-images"
         - name: IMAGE_REPO
           value: "public.ecr.aws/eks-distro-build-tooling"
         - name: ECR_PUBLIC_PUSH_ROLE_ARN

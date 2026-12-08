@@ -1,0 +1,25 @@
+jobName: e2e-test-images-tooling-periodic
+cronExpression: 0 9 * * *
+imageBuild: true
+automountServiceAccountToken: true
+serviceAccountName: postsubmits-build-account
+commands:
+- source scripts/setup_public_ecr_push.sh
+- make release -C $PROJECT_PATH
+projectPath: projects/kubernetes/e2e-test-images
+envVars:
+- name: IMAGE_REPO
+  value: public.ecr.aws/eks-distro-build-tooling
+- name: ECR_PUBLIC_PUSH_ROLE_ARN
+  value: arn:aws:iam::832188789588:role/ECRPublicPushRole
+- name: AWS_REGION
+  value: us-east-1
+extraRefs:
+- baseRef: main
+  org: aws
+  repo: eks-distro-build-tooling
+resources:
+  requests:
+    cpu: 1024m
+    memory: 2Gi
+timeout: 4h

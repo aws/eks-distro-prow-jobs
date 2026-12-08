@@ -20,13 +20,14 @@
 
 presubmits:
   aws/eks-distro-build-tooling:
-  - name: agnhost-tooling-presubmit
+  - name: e2e-test-images-tooling-presubmit
     always_run: false
-    run_if_changed: "projects/kubernetes/agnhost/.*"
+    run_if_changed: "projects/kubernetes/e2e-test-images/.*"
     max_concurrency: 10
     cluster: "prow-presubmits-cluster"
     skip_report: false
     decoration_config:
+      timeout: 4h
       gcs_configuration:
         bucket: s3://prowpresubmitsdataclusterstack-prowbucket7c73355c-vfwwxd2eb4gp
         path_strategy: explicit
@@ -48,10 +49,10 @@ presubmits:
           &&
           scripts/buildkit_check.sh
           &&
-          make build -C $PROJECT_PATH
+          make test -C $PROJECT_PATH
         env:
         - name: PROJECT_PATH
-          value: "projects/kubernetes/agnhost"
+          value: "projects/kubernetes/e2e-test-images"
         resources:
           requests:
             memory: "2Gi"
