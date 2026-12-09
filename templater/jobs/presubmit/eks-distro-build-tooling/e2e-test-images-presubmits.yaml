@@ -1,0 +1,11 @@
+jobName: e2e-test-images-tooling-presubmit
+runIfChanged: projects/kubernetes/e2e-test-images/.*
+imageBuild: true
+commands:
+- make test -C $PROJECT_PATH
+projectPath: projects/kubernetes/e2e-test-images
+resources:
+  requests:
+    cpu: 1024m
+    memory: 2Gi
+timeout: 4h

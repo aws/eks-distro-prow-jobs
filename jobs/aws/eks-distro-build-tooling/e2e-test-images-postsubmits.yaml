@@ -18,25 +18,35 @@
 # how to add a new Prowjob or update an existing Prowjob.
 ################################################################################
 
-presubmits:
+postsubmits:
   aws/eks-distro-build-tooling:
-  - name: agnhost-tooling-presubmit
+  - name: e2e-test-images-tooling-postsubmit
     always_run: false
-    run_if_changed: "projects/kubernetes/agnhost/.*"
+    run_if_changed: "projects/kubernetes/e2e-test-images/.*"
+    branches:
+    - ^main$
     max_concurrency: 10
-    cluster: "prow-presubmits-cluster"
+    error_on_eviction: true
+    cluster: "prow-postsubmits-cluster"
     skip_report: false
+    extra_refs:
+    - org: eks-distro-pr-bot
+      repo: eks-distro-build-tooling
+      base_ref: main
     decoration_config:
+      timeout: 4h
       gcs_configuration:
-        bucket: s3://prowpresubmitsdataclusterstack-prowbucket7c73355c-vfwwxd2eb4gp
+        bucket: s3://prowdataclusterstack-316434458-prowbucket7c73355c-1n9f9v93wpjcm
         path_strategy: explicit
       s3_credentials_secret: s3-credentials
     labels:
       image-build: "true"
       disk-usage: "true"
     spec:
-      serviceaccountName: presubmits-build-account
+      serviceaccountName: postsubmits-build-account
       automountServiceAccountToken: false
+      nodeSelector:
+        arch: AMD64
       containers:
       - name: build-container
         image: public.ecr.aws/eks-distro-build-tooling/builder-base:standard-e14c1eb4dc7bb1c0ae77956f13edbd1427646b7d.2023
@@ -44,18 +54,22 @@ presubmits:
         - bash
         - -c
         - >
-          trap 'touch /status/done && rm -rf /home/prow/go/src/' EXIT
+          trap 'touch /status/done' EXIT
           &&
           scripts/buildkit_check.sh
           &&
-          make build -C $PROJECT_PATH
+          source scripts/setup_public_ecr_push.sh
+          &&
+          make release -C $PROJECT_PATH
         env:
         - name: PROJECT_PATH
-          value: "projects/kubernetes/agnhost"
-        resources:
-          requests:
-            memory: "2Gi"
-            cpu: "1024m"
+          value: "projects/kubernetes/e2e-test-images"
+        - name: IMAGE_REPO
+          value: "public.ecr.aws/eks-distro-build-tooling/e2e-test-images"
+        - name: ECR_PUBLIC_PUSH_ROLE_ARN
+          value: "arn:aws:iam::832188789588:role/ECRPublicPushRole"
+        - name: AWS_REGION
+          value: "us-east-1"
       - name: buildkitd
         image: moby/buildkit:v0.12.3-rootless
         command:
@@ -65,6 +79,10 @@ presubmits:
         securityContext:
           runAsUser: 1000
           runAsGroup: 1000
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1024m"
       - command:
         - sh
         args:
