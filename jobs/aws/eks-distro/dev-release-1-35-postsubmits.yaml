@@ -65,7 +65,7 @@ postsubmits:
         - name: RELEASE_BRANCH
           value: "1-35"
         - name: IMAGE_REPO
-          value: "public.ecr.aws/h1r8a7l5"
+          value: "316434458148.dkr.ecr.us-west-2.amazonaws.com"
         resources:
           requests:
             memory: "16Gi"
