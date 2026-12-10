@@ -52,7 +52,7 @@ postsubmits:
         arch: AMD64
       containers:
       - name: build-container
-        image: public.ecr.aws/eks-distro-build-tooling/builder-base:standard-e14c1eb4dc7bb1c0ae77956f13edbd1427646b7d.2023
+        image: public.ecr.aws/eks-distro-build-tooling/builder-base:standard-63a9d5a22babed4e89d8741dbf3852b040165618.2023
         command:
         - bash
         - -c
