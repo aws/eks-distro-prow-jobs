@@ -9,7 +9,7 @@ envVars:
 - name: REPO_OWNER
   value: aws
 - name: IMAGE_REPO
-  value: public.ecr.aws/h1r8a7l5
+  value: 316434458148.dkr.ecr.us-west-2.amazonaws.com
 extraRefs:
 - baseRef: main
   org: aws
