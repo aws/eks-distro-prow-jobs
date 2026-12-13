@@ -53,6 +53,10 @@ presubmits:
         env:
         - name: PROJECT_PATH
           value: "release"
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1"
       - command:
         - sh
         args:
