@@ -4,8 +4,11 @@ cronExpression: 0 8 * * 1-5
 prCreation: true
 commands:
 - git config --global gc.auto 0
+- cp -r "${HOME}/.docker" /home/prow/go/src/github.com/aws/eks-distro
 - make update-attribution-files
 envVars:
+- name: DOCKER_CONFIG
+  value: /home/prow/go/src/github.com/aws/eks-distro/.docker
 - name: REPO_OWNER
   value: aws
 - name: IMAGE_REPO

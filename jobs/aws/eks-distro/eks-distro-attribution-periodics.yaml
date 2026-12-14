@@ -55,10 +55,14 @@ periodics:
         &&
         git config --global gc.auto 0
         &&
+        cp -r "${HOME}/.docker" /home/prow/go/src/github.com/aws/eks-distro
+        &&
         make update-attribution-files
       env:
       - name: PROJECT_PATH
         value: ""
+      - name: DOCKER_CONFIG
+        value: "/home/prow/go/src/github.com/aws/eks-distro/.docker"
       - name: REPO_OWNER
         value: "aws"
       - name: IMAGE_REPO
