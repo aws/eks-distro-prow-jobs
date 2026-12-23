@@ -47,7 +47,7 @@ periodics:
       arch: AMD64
     containers:
     - name: build-container
-      image: public.ecr.aws/eks-distro-build-tooling/builder-base:minimal-63a9d5a22babed4e89d8741dbf3852b040165618.2023
+      image: public.ecr.aws/eks-distro-build-tooling/builder-base:minimal-9701f5f6af0d0e01d84b35c8717e01d7f11bc04f.2023
       command:
       - bash
       - -c
