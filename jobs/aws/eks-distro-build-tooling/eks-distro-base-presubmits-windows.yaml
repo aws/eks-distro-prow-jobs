@@ -76,7 +76,7 @@ presubmits:
         - name: IMAGE_REPO
           value: "localhost:5000"
         - name: BUILDKITD_IMAGE
-          value: "moby/buildkit:v0.12.3-rootless"
+          value: "moby/buildkit:v0.34.1-rootless"
         - name: USE_BUILDX
           value: "true"
         resources:
@@ -85,7 +85,7 @@ presubmits:
             cpu: "1024m"
             ephemeral-storage: "50Gi"
       - name: buildkitd
-        image: moby/buildkit:v0.12.3-rootless
+        image: moby/buildkit:v0.34.1-rootless
         command:
         - sh
         args:

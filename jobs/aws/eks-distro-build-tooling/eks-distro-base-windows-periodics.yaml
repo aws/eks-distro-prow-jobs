@@ -85,11 +85,11 @@ periodics:
       - name: CREATE_BUILDER_PODS
         value: "true"
       - name: BUILDKITD_IMAGE
-        value: "moby/buildkit:v0.12.3-rootless"
+        value: "moby/buildkit:v0.34.1-rootless"
       - name: USE_BUILDX
         value: "true"
     - name: buildkitd
-      image: moby/buildkit:v0.12.3-rootless
+      image: moby/buildkit:v0.34.1-rootless
       command:
       - sh
       args:

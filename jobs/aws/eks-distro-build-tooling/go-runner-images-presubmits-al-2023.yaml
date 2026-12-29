@@ -61,7 +61,7 @@ presubmits:
         - name: PUSH_IMAGES
           value: "false"
         - name: BUILDKITD_IMAGE
-          value: "moby/buildkit:v0.12.3-rootless"
+          value: "moby/buildkit:v0.34.1-rootless"
         - name: USE_BUILDX
           value: "true"
         resources:
@@ -69,7 +69,7 @@ presubmits:
             memory: "2Gi"
             cpu: "1"
       - name: buildkitd
-        image: moby/buildkit:v0.12.3-rootless
+        image: moby/buildkit:v0.34.1-rootless
         command:
         - sh
         args:
