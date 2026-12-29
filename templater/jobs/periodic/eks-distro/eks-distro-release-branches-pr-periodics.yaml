@@ -1,0 +1,17 @@
+jobName: eks-distro-release-branches-pr-periodic
+cronExpression: "0 16 * * 1-5"
+prCreation: true
+commands:
+- make update-release-branches-prs
+envVars:
+- name: REPO_OWNER
+  value: aws
+extraRefs:
+- baseRef: main
+  org: aws
+  repo: eks-distro
+resources:
+  requests:
+    cpu: 1024m
+    memory: 2Gi
+timeout: 30m
